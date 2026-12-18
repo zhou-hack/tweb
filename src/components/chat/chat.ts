@@ -10,6 +10,7 @@ import ChatContextMenu from '@components/chat/contextMenu';
 import ChatInput, {CHAT_INPUT_BASE_HEIGHT} from '@components/chat/input';
 import ChatSelection from '@components/chat/selection';
 import ChatTopbar from '@components/chat/topbar';
+import {mountGlass} from '@components/liquidGlass';
 import {NULL_PEER_ID, REPLIES_PEER_ID, SEND_PAID_WITH_STARS_DELAY, VERIFICATION_CODES_BOT_ID} from '@appManagers/constants';
 import getAutoDeleteUnavailablePeerIds from '@appManagers/utils/peers/getAutoDeleteUnavailablePeerIds';
 import mediaSizes, {ScreenSize} from '@helpers/mediaSizes';
@@ -773,6 +774,10 @@ export default class Chat extends EventListenerBase<{
 
     // Neither a preview nor the News renderer owns the active chat.
     if(!this.isPreview && this.type !== ChatType.News) {
+      this.destroyMiddlewareHelper.onDestroy(mountGlass(this.topbar.container, 'bar'));
+      this.destroyMiddlewareHelper.onDestroy(mountGlass(this.input.rowsWrapper, 'bar'));
+      this.destroyMiddlewareHelper.onDestroy(mountGlass(this.input.btnSend, 'tinted'));
+
       this.bubbles.listenerSetter.add(rootScope)('dialog_drop', (dialog) => {
         if(
           dialog.peerId === this.peerId &&

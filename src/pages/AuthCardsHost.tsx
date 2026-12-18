@@ -1,6 +1,7 @@
 import {JSX, Show, children, createMemo, lazy, onMount} from 'solid-js';
 
 import Scrollable from '@components/scrollable2';
+import {glassRef} from '@components/liquidGlass';
 import IS_TOUCH_SUPPORTED from '@environment/touchSupport';
 import {IS_MOBILE_SAFARI} from '@environment/userAgent';
 import loadFonts from '@helpers/dom/loadFonts';
@@ -176,9 +177,9 @@ export default function AuthCardsHost(props: AuthFlowOptions & {ref: (host: Auth
         tabIndex={props.overApp && Modes.a11y ? -1 : undefined}
       >
         {props.back && (
-          <Button.Icon icon="back" class={styles.closeButton} onClick={back} aria-label={I18n.format('StarsRating.Back', true)} />
+          <Button.Icon ref={glassRef('button')} icon="back" class={styles.closeButton} onClick={back} aria-label={I18n.format('StarsRating.Back', true)} />
         )}
-        <Button.Icon icon="darkmode_filled" class={styles.themeButton} onClick={toggleTheme} aria-label={I18n.format('DarkMode', true)} />
+        <Button.Icon ref={glassRef('button')} icon="darkmode_filled" class={styles.themeButton} onClick={toggleTheme} aria-label={I18n.format('DarkMode', true)} />
         <Scrollable
           ref={scrollableEl}
           class={classNames(

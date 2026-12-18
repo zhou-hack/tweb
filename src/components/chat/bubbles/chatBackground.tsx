@@ -597,6 +597,9 @@ export const ChatBackground: Component<ChatBackgroundProps> = (props) => {
 const appChatBackground = (() => {
   const element = document.createElement('div');
   element.setAttribute('aria-hidden', 'true');
+  element.dataset.glassWallpaper = '';
+  // The absolutely positioned layers fill the viewport. A zero-height wrapper would cull them from glass snapshots.
+  element.style.display = 'contents';
 
   const [props, setProps] = createSignal<ChatBackgroundProps>({});
 

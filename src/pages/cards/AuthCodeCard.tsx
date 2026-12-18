@@ -1,7 +1,7 @@
 import {JSX, Show, createSignal, onCleanup, onMount} from 'solid-js';
 import {Dynamic} from 'solid-js/web';
 
-import Button from '@components/buttonTsx';
+import AuthButton from '@components/authButton';
 import CodeInputFieldCompat from '@components/codeInputField';
 import Icon from '@components/icon';
 import InputField, {InputState} from '@components/inputField';
@@ -18,7 +18,6 @@ import {attachClickEvent} from '@helpers/dom/clickEvent';
 import focusWhenSettled from '@helpers/dom/focusWhenSettled';
 import formatDuration from '@helpers/formatDuration';
 import mediaSizes from '@helpers/mediaSizes';
-import classNames from '@helpers/string/classNames';
 import {fastRaf} from '@helpers/schedulers';
 import toHHMMSS from '@helpers/string/toHHMMSS';
 import tsNow, {serverNow} from '@helpers/tsNow';
@@ -613,8 +612,9 @@ export default function AuthCodeCard(props: {spec: Spec}) {
       {inputHost}
       <AuthCardError content={errorContent()} describes={activeInput()} />
       <Show when={inputKind() === 'text'}>
-        <Button
-          class={classNames('btn-primary btn-color-primary', styles.wordSubmit)}
+        <AuthButton
+          primaryFilled
+          class={styles.wordSubmit}
           disabled={submitting()}
           onClick={submitTextCode}
           text="Login.Next"

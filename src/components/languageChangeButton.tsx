@@ -1,6 +1,6 @@
 import {createSignal, JSX, onCleanup, onMount, Show} from 'solid-js';
 
-import Button from '@components/buttonTsx';
+import AuthButton from '@components/authButton';
 import {GrowHeightReveal} from '@helpers/solid/animations';
 import loadFonts from '@helpers/dom/loadFonts';
 import {Config, LangPackString} from '@layer';
@@ -77,8 +77,7 @@ export default function LanguageChangeButton(): JSX.Element {
 
   return (
     <GrowHeightReveal when={visible()}>
-      <Button
-        class="btn-primary btn-secondary btn-primary-transparent primary"
+      <AuthButton
         disabled={submitting()}
         onClick={onClick}
       >
@@ -89,7 +88,7 @@ export default function LanguageChangeButton(): JSX.Element {
             <circle class="preloader-path" cx="50" cy="50" r="20" fill="none" stroke-miterlimit="10"/>
           </svg>
         </Show>
-      </Button>
+      </AuthButton>
     </GrowHeightReveal>
   );
 }

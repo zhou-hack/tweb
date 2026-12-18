@@ -1,6 +1,6 @@
 import {JSX, createSignal, onCleanup, onMount} from 'solid-js';
 
-import Button from '@components/buttonTsx';
+import AuthButton from '@components/authButton';
 import CodeInputFieldCompat from '@components/codeInputField';
 import {wrapEmailPattern} from '@components/emailVerification';
 import MediaHeader from '@components/mediaHeader';
@@ -71,8 +71,7 @@ export default function EmailRecoverCard(props: {spec: Spec}) {
     >
       {codeInputField.container}
       <AuthCardError content={errorContent()} describes={codeInputField.input} />
-      <Button
-        class="btn-primary btn-secondary btn-primary-transparent primary"
+      <AuthButton
         onClick={() => navigate({name: 'password'})}
         text="Login.ResetPassword.Cancel"
       />

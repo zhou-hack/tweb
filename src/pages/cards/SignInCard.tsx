@@ -1,6 +1,6 @@
 import {createSignal, JSX, onCleanup, onMount} from 'solid-js';
 
-import Button from '@components/buttonTsx';
+import AuthButton from '@components/authButton';
 import CountryInputField from '@components/countryInputField';
 import LanguageChangeButton from '@components/languageChangeButton';
 import PasskeyLoginButton from '@components/passkeyLoginButton';
@@ -242,17 +242,16 @@ export default function SignInCard(_props: {spec: Spec}) {
           {telInputField.container}
           <AuthCardError content={floodError()} describes={telEl} />
         </div>
-        <Button
-          class="btn-primary btn-color-primary"
+        <AuthButton
+          primaryFilled
           disabled={!hasValidInput() || submitting()}
           onClick={onSubmit}
         >
           {nextContent()}
-        </Button>
+        </AuthButton>
         {accountNumber === 1 && <LanguageChangeButton />}
       </div>
-      <Button
-        class="btn-primary btn-secondary btn-primary-transparent primary"
+      <AuthButton
         disabled={submitting()}
         onClick={() => navigate({name: 'signQR'})}
         text="Login.QR.Login"

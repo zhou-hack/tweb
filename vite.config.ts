@@ -154,6 +154,7 @@ const ADDITIONAL_ALIASES = {
   // Vite-only on purpose: tsc does not follow it into the vendored sources (written for strictNullChecks),
   // and sees the API through src/lib/widgetSandbox/vendor.d.ts instead.
   'widget-sandbox': resolve(rootDir, 'src/vendor/widget-sandbox/src'),
+  'liquid-glass': resolve(rootDir, 'src/vendor/liquid-glass/glass-layer.tsx'),
   '@': resolve(rootDir, 'src')
 };
 
@@ -408,7 +409,11 @@ export default defineConfig({
     process.env.VITEST ? undefined : settingsSearchPlugin(),
     watchTransformCache(),
     hotReloadPlugin(),
-    solidPlugin(),
+    solidPlugin({
+      exclude: /\/src\/vendor\/liquid-glass\//,
+      // The virtual /@solid-refresh URL has no drive letter for Vitest on Windows.
+      hot: !process.env.VITEST
+    }),
     widgetSandboxPlugin(rootDir),
     handlebarsPlugin as any,
     inlineScriptsPlugin(rootDir),

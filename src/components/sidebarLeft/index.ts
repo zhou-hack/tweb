@@ -33,6 +33,7 @@ import {attachClickEvent, CLICK_EVENT_NAME, simulateClickEvent} from '@helpers/d
 import ensureButtonSemantics from '@helpers/dom/ensureButtonSemantics';
 import cancelEvent from '@helpers/dom/cancelEvent';
 import ButtonIcon from '@components/buttonIcon';
+import {mountGlass} from '@components/liquidGlass';
 import confirmationPopup from '@components/confirmationPopup';
 import {replaceButtonIcon} from '@components/button';
 import noop from '@helpers/noop';
@@ -230,6 +231,7 @@ export class AppSidebarLeft extends SidebarSlider {
 
     this.newBtnMenu = this.createNewChatsMenuButton();
     sidebarHeader.nextElementSibling.append(this.newBtnMenu);
+    mainMiddleware.onDestroy(mountGlass(this.newBtnMenu, 'tinted'));
 
     this.updateBtn = document.createElement('div');
     this.updateBtn.className = 'btn-circle rp btn-corner z-depth-1 btn-update is-hidden';

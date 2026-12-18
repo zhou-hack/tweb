@@ -125,6 +125,7 @@
     /* written for strictNullChecks and its own tsconfig; reached through the Vite-only
        `widget-sandbox` alias and typed by src/lib/widgetSandbox/vendor.d.ts */
     "src/vendor/widget-sandbox",
+    "src/vendor/liquid-glass",
     "*.js",
     "*.cjs",
     "tweb-design"

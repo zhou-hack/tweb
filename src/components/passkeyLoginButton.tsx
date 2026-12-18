@@ -8,7 +8,7 @@ import {GrowHeightReveal} from '@helpers/solid/animations';
 import forgetFailedRequest from '@helpers/forgetFailedRequest';
 import noop from '@helpers/noop';
 import {TrueDcId} from '@types';
-import Button from '@components/buttonTsx';
+import AuthButton from '@components/authButton';
 import {toastNew} from '@components/toast';
 import {useAuthFlow} from '@/pages/authFlow';
 
@@ -115,8 +115,7 @@ export default function PasskeyLoginButton(props: {
 
   return (
     <GrowHeightReveal when={visible()}>
-      <Button
-        class="btn-primary btn-secondary btn-primary-transparent primary"
+      <AuthButton
         disabled={submitting() || props.disabled}
         onClick={onClick}
         text="Login.Passkey"

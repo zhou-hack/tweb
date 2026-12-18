@@ -1,7 +1,7 @@
 import {createSignal, JSX, onMount} from 'solid-js';
 
 import AvatarEdit, {AvatarEditPayload} from '@components/avatarEdit';
-import Button from '@components/buttonTsx';
+import AuthButton from '@components/authButton';
 import InputField from '@components/inputField';
 import MediaHeader from '@components/mediaHeader';
 import blurActiveElement from '@helpers/dom/blurActiveElement';
@@ -147,8 +147,8 @@ export default function SignUpCard(props: {spec: Spec}) {
     >
       {nameInputField.container}
       {lastNameInputField.container}
-      <Button
-        class="btn-primary btn-color-primary"
+      <AuthButton
+        primaryFilled
         disabled={submitting()}
         onClick={onSubmit}
       >
@@ -158,7 +158,7 @@ export default function SignUpCard(props: {spec: Spec}) {
             <circle class="preloader-path" cx="50" cy="50" r="20" fill="none" stroke-miterlimit="10"/>
           </svg>
         )}
-      </Button>
+      </AuthButton>
     </AuthCard>
   );
 }

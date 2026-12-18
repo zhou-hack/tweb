@@ -1,6 +1,6 @@
 import {onCleanup, onMount} from 'solid-js';
 
-import Button from '@components/buttonTsx';
+import AuthButton from '@components/authButton';
 import LanguageChangeButton from '@components/languageChangeButton';
 import PasskeyLoginButton from '@components/passkeyLoginButton';
 import {putPreloader} from '@components/putPreloader';
@@ -246,8 +246,9 @@ export default function SignQRCard(_props: {spec: Spec}) {
       }
     >
       {helpList}
-      <Button
-        class="btn-primary btn-secondary btn-primary-transparent primary"
+      <AuthButton
+        primaryFilled
+        class="btn-secondary"
         onClick={() => {
           stopped = true;
           navigate({name: 'signIn'});

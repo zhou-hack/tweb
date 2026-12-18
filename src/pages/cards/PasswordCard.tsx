@@ -1,6 +1,6 @@
 import {createSignal, JSX, onCleanup, onMount} from 'solid-js';
 
-import Button from '@components/buttonTsx';
+import AuthButton from '@components/authButton';
 import PasswordInputField from '@components/passwordInputField';
 import PasswordMonkey from '@components/monkeys/password';
 import simpleConfirmation from '@components/popups/simpleConfirmation';
@@ -301,8 +301,8 @@ export default function PasswordCard(_props: {spec: Spec}) {
         <AuthCardError content={errorContent()} describes={passwordInput} />
       </div>
       {resetLink}
-      <Button
-        class="btn-primary btn-color-primary"
+      <AuthButton
+        primaryFilled
         disabled={submitting()}
         onClick={onSubmit}
       >
@@ -312,11 +312,10 @@ export default function PasswordCard(_props: {spec: Spec}) {
             <circle class="preloader-path" cx="50" cy="50" r="20" fill="none" stroke-miterlimit="10"/>
           </svg>
         )}
-      </Button>
+      </AuthButton>
       {/* * a way back to the number, as tdesktop's Back of its password step: the account asking for a password
         * may not be the user's (a sign-in a web page handed over), and the card comes back on every start */}
-      <Button
-        class="btn-primary btn-secondary btn-primary-transparent primary"
+      <AuthButton
         disabled={submitting()}
         onClick={() => navigate({name: 'signIn'})}
         text="Login.ResetPassword.Cancel"
